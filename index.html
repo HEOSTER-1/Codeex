@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEEX AI - Intelligent AI Assistant | Launching Dec 14, 2025</title>
+    <meta name="description" content="CODEEX AI - Your free intelligent AI assistant with multi-provider support, voice interaction, visual problem solving, and more. Launching December 14, 2025.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #ec4899;
+            --accent: #14b8a6;
+            --dark: #0f0f1a;
+            --dark-light: #1a1a2e;
+            --dark-lighter: #252542;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --white: #ffffff;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(20, 184, 166, 0.1) 0%, transparent 40%);
+            animation: pulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            background: rgba(15, 15, 26, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--primary-light);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease 0.1s backwards;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease 0.2s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.6s ease 0.3s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Countdown */
+        .countdown-section {
+            margin-top: 4rem;
+            animation: fadeInUp 0.6s ease 0.4s backwards;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: var(--dark-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .countdown-item .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .countdown-item .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Free Badge */
+        .free-banner {
+            margin-top: 3rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.2), rgba(20, 184, 166, 0.05));
+            border: 1px solid rgba(20, 184, 166, 0.3);
+            border-radius: 12px;
+            animation: fadeInUp 0.6s ease 0.5s backwards;
+        }
+
+        .free-banner span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--dark-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            padding: 6rem 2rem;
+            background: var(--dark-light);
+        }
+
+        .tech-stack .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tech-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .tech-item {
+            background: var(--dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s;
+        }
+
+        .tech-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .tech-item .icon {
+            font-size: 1.5rem;
+        }
+
+        .tech-item span {
+            font-weight: 500;
+        }
+
+        /* API Section */
+        .api-section {
+            padding: 6rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .api-list {
+            background: var(--dark-light);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .api-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.3s;
+        }
+
+        .api-item:last-child {
+            border-bottom: none;
+        }
+
+        .api-item:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .api-method {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .api-endpoint {
+            font-family: 'Fira Code', monospace;
+            color: var(--primary-light);
+        }
+
+        .api-desc {
+            color: var(--text-muted);
+            margin-left: auto;
+            font-size: 0.9rem;
+        }
+
+        /* Creator Section */
+        .creator {
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .creator-card {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--dark-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 3rem;
+        }
+
+        .creator-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .creator h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .creator .role {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .creator .quote {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem 2rem;
+            background: var(--dark-light);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+        }
+
+        .footer-bottom .heart {
+            color: var(--secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-btn span {
+            width: 25px;
+            height: 3px;
+            background: var(--white);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links, .nav-btn {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .countdown-item {
+                min-width: 70px;
+                padding: 1rem;
+            }
+
+            .countdown-item .number {
+                font-size: 1.8rem;
+            }
+
+            .api-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .api-desc {
+                margin-left: 0;
+            }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="logo">
+            🤖 <span>CODEEX AI</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#tech">Tech Stack</a></li>
+            <li><a href="#api">API</a></li>
+            <li><a href="#creator">Creator</a></li>
+        </ul>
+        <a href="#" class="nav-btn">Get Notified 🔔</a>
+        <div class="mobile-menu-btn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="badge">
+            <span class="dot"></span>
+            Launching December 14, 2025
+        </div>
+        
+        <h1>
+            Meet <span class="gradient">CODEEX AI</span><br>
+            Your Smart Assistant
+        </h1>
+        
+        <p>
+            An advanced conversational AI platform with multi-provider support, 
+            automatic fallback, voice interaction, visual problem solving, and real-time web search. 
+            And yes, it's completely free! 🎉
+        </p>
+        
+        <div class="hero-buttons">
+            <a href="#features" class="btn btn-primary">Explore Features ✨</a>
+            <a href="https://github.com/heoster" class="btn btn-secondary">View on GitHub 👨‍💻</a>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-section">
+            <p class="countdown-label">⏰ Countdown to Launch</p>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="number" id="days">00</div>
+                    <div class="label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="number" id="hours">00</div>
+                    <div class="label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="number" id="minutes">00</div>
+                    <div class="label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="number" id="seconds">00</div>
+                    <div class="label">Seconds</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="free-banner">
+            🎁 <span>100% FREE</span> — No paid models, no subscriptions, no hidden fees!
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header reveal">
+            <h2>✨ Packed with Features</h2>
+            <p>Everything you need in an AI assistant, and then some!</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">🔄</div>
+                <h3>Multi-Provider AI</h3>
+                <p>Automatic fallback between Google AI, Hugging Face, and OpenRouter. Never experience downtime!</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🧠</div>
+                <h3>Smart Conversations</h3>
+                <p>Context-aware dialogues that remember your conversation history for smarter responses.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">💬</div>
+                <h3>Multi-Chat Management</h3>
+                <p>Create and manage multiple simultaneous chat sessions. Organize your thoughts!</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">📷</div>
+                <h3>Visual Problem Solver</h3>
+                <p>Upload images (up to 5MB) for OCR and get step-by-step solutions. Math, code, anything!</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">📄</div>
+                <h3>PDF Analyzer</h3>
+                <p>Analyze PDF documents (up to 5MB) and ask questions about the content.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🌐</div>
+                <h3>Web Search</h3>
+                <p>DuckDuckGo integration with AI-powered answers and proper citations.</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🎤</div>
+                <h3>Voice Support</h3>
+                <p>Full voice input and speech output capabilities. Talk to your AI!</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">📲</div>
+                <h3>PWA Support</h3>
+                <p>Install as an app on any device with offline capabilities. Take it anywhere!</p>
+            </div>
+
+            <div class="feature-card reveal">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure Auth</h3>
+                <p>Email/Password and Google Sign-In powered by Firebase Authentication.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="tech-stack" id="tech">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>🛠️ Built With Modern Tech</h2>
+                <p>Powered by the best tools in the industry</p>
+            </div>
+
+            <div class="tech-grid reveal">
+                <div class="tech-item">
+                    <span class="icon">⚡</span>
+                    <span>Next.js 14</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🤖</span>
+                    <span>Genkit 1.12.0</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🧠</span>
+                    <span>Google AI (Gemini)</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🤗</span>
+                    <span>Hugging Face</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🔀</span>
+                    <span>OpenRouter</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🔥</span>
+                    <span>Firebase Auth</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">💾</span>
+                    <span>Firestore</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🎨</span>
+                    <span>Tailwind CSS</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🧩</span>
+                    <span>Radix UI</span>
+                </div>
+                <div class="tech-item">
+                    <span class="icon">🦆</span>
+                    <span>DuckDuckGo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Section -->
+    <section class="api-section" id="api">
+        <div class="section-header reveal">
+            <h2>🔌 API Endpoints</h2>
+            <p>Powerful APIs for developers</p>
+        </div>
+
+        <div class="api-list reveal">
+            <div class="api-item">
+                <span class="api-method">POST</span>
+                <span class="api-endpoint">/api/ai/summarize</span>
+                <span class="api-desc">Text summarization with multiple styles</span>
+            </div>
+            <div class="api-item">
+                <span class="api-method">POST</span>
+                <span class="api-endpoint">/api/ai/solve</span>
+                <span class="api-desc">Math, coding & general problem solving</span>
+            </div>
+            <div class="api-item">
+                <span class="api-method">POST</span>
+                <span class="api-endpoint">/api/ai/search</span>
+                <span class="api-desc">Web search with AI-powered answers</span>
+            </div>
+            <div class="api-item">
+                <span class="api-method">POST</span>
+                <span class="api-endpoint">/api/ai/image-solver</span>
+                <span class="api-desc">Image-based problem solving (5MB)</span>
+            </div>
+            <div class="api-item">
+                <span class="api-method">POST</span>
+                <span class="api-endpoint">/api/ai/pdf-analyzer</span>
+                <span class="api-desc">PDF document analysis (5MB)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creator Section -->
+    <section class="creator" id="creator">
+        <div class="section-header reveal">
+            <h2>👨‍💻 Meet the Creator</h2>
+            <p>The mind behind CODEEX AI</p>
+        </div>
+
+        <div class="creator-card reveal">
+            <div class="creator-avatar">👨‍💻</div>
+            <h3>heoster</h3>
+            <p class="role">Developer & Creator</p>
+            <p class="quote">
+                "I built CODEEX AI because I believe everyone deserves access to powerful AI tools — 
+                for free. No paywalls, no limits, just pure intelligence at your fingertips."
+            </p>
+        </div>
+    </section>
+
+    <!-- Acknowledgments -->
+    <section class="features" style="padding-bottom: 4rem;">
+        <div class="section-header reveal">
+            <h2>🙏 Acknowledgments</h2>
+            <p>Thanks to these amazing projects and teams!</p>
+        </div>
+
+        <div class="tech-grid reveal" style="max-width: 800px; margin: 0 auto;">
+            <div class="tech-item">
+                <span class="icon">🧠</span>
+                <span>Google AI - Gemini Models</span>
+            </div>
+            <div class="tech-item">
+                <span class="icon">🤗</span>
+                <span>Hugging Face - Open Source Models</span>
+            </div>
+            <div class="tech-item">
+                <span class="icon">🔀</span>
+                <span>OpenRouter - Model Access</span>
+            </div>
+            <div class="tech-item">
+                <span class="icon">🦆</span>
+                <span>DuckDuckGo - Privacy Search</span>
+            </div>
+            <div class="tech-item">
+                <span class="icon">▲</span>
+                <span>Next.js Team - Amazing Framework</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🤖 CODEEX AI</h4>
+                <p>Your intelligent AI assistant. Free forever.</p>
+                <p style="margin-top: 1rem;">Launching December 14, 2025</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <a href="#features">Features</a>
+                <a href="#tech">Tech Stack</a>
+                <a href="#api">API</a>
+                <a href="#creator">Creator</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="#">Documentation</a>
+                <a href="#">GitHub</a>
+                <a href="#">Contributing</a>
+                <a href="#">Changelog</a>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Cookie Policy</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>Made with <span class="heart">❤️</span> by <strong>heoster</strong> | © 2025 CODEEX AI</p>
+        </div>
+    </footer>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const launchDate = new Date('December 14, 2025 00:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            if (distance < 0) {
+                document.getElementById('days').textContent = '🎉';
+                document.getElementById('hours').textContent = '🚀';
+                document.getElementById('minutes').textContent = '✨';
+                document.getElementById('seconds').textContent = '🎊';
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // Scroll Reveal Animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        reveal(); // Call once on load
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(15, 15, 26, 0.95)';
+            } else {
+                nav.style.background = 'rgba(15, 15, 26, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>
